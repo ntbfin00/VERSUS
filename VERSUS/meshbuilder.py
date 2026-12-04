@@ -85,7 +85,7 @@ class DensityMesh:
         self.boxcenter = (self.data_positions.max(axis=0) 
                          + self.data_positions.min(axis=0)) / 2 if boxcenter is None else boxcenter
         self.N_data = len(self.data_positions)  # total galaxies 
-        self.W_data = self.N_data if data_weights is None else np.array(data_weights).sum()  # sum of galaxy weights
+        self.W_data = self.N_data if self.data_weights is None else np.array(self.data_weights).sum()  # sum of galaxy weights
         # load randoms from file
         if type(random_positions) is str:
             self.random_positions, self.random_weights = self._load_data(random_positions, data_cols)
@@ -93,8 +93,8 @@ class DensityMesh:
             if random_positions is not None: self._check_data_shape(random_positions)
             self.random_positions = random_positions
             self.random_weights = random_weights
-        self.N_random = None if random_positions is None else len(self.random_positions)  # total randoms
-        self.W_random = self.N_random if random_weights is None else np.array(random_weights).sum()  # sum of random weights
+        self.N_random = None if self.random_positions is None else len(self.random_positions)  # total randoms
+        self.W_random = self.N_random if self.random_weights is None else np.array(self.random_weights).sum()  # sum of random weights
 
     def _check_data_shape(self, data, has_weights=False):
         data = np.asarray(data)

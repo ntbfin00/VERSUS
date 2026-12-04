@@ -380,7 +380,7 @@ cdef class SphericalVoids:
             Maximum overdensity threshold to be classified as void. If value is positive, peaks will be found instead.
 
         void_overlap: float, bool, default=True
-            Maximum allowed volume fraction of void overlap. If ``False``, no overlap is allowed.
+            Maximum allowed volume fraction of void overlap. If ``True``, overlap allowed up to void centre. If ``False``, no overlap is allowed.
 
         void_merge: float, bool, default=0.9
             Merge threshold for overlapping void. If overlapping volume exceeds ``(1 - void_merge) * void_volume``, void is merged.

@@ -8,7 +8,8 @@ from VERSUS.meshbuilder import DensityMesh
 def sample_data():
     """Generates a valid numpy positions and weights array."""
     N = 10000
-    return np.random.rand(N,4)
+    rng = np.random.default_rng(42)
+    return rng.random((N,4))
 
 @pytest.mark.parametrize("use_weights", [False, True])
 def test_load_from_array(sample_data, use_weights):

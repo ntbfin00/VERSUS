@@ -6,7 +6,8 @@ from VERSUS import SphericalVoids
 def sample_data():
     """Generates a valid numpy positions array with holes."""
     N = 10000
-    data = np.random.rand(N,3) * 400 - 200
+    rng = np.random.default_rng(42)
+    data = rng.random((N,3)) * 400 - 200
     mask = ((data < -25) | (data > 25)).all(axis=1)
     return data[mask]
 
@@ -51,7 +52,7 @@ def test_peak_finding(initialise_vf):
 @pytest.mark.parametrize("radii", [None, [40], [40, 30, 20], [30, 20, 40]])
 def test_output_dimensions(initialise_vf, radii): 
     vf = initialise_vf
-    vf.run_voidfinding()
+    vf.run_voidfinding(radii, void_merge=False)
     assert len(vf.position) > 0
     assert len(vf.position) == len(vf.radius) == len(vf.id) == len(np.unique(vf.cell_membership)) - 1
     assert len(vf.position) == vf.counts.sum()
